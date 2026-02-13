@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>список служащих</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My App</title>
+
+  <!-- Маніфест -->
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- Тема та іконки -->
+  <meta name="theme-color" content="#007bff">
+  <link rel="icon" href="icons/icon-192x192.png">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="add_person.html" class="class-link">Додати нові документи</a>
+           
+
+            <h1>Картотека</h1>
+        </header>
+        <div id="classes-container"></div>
+    </div>
+    <script src="index.js">/script>
+     <script>
+    // Реєстрація Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js')
+        .then(() => console.log('Service Worker зареєстрований'))
+        .catch((error) => console.log('Помилка при реєстрації Service Worker:', error));
+    }
+  </script>
+</body>
+</html>

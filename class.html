@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Картотека — Розділ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="container">
+    <h1 id="class-title">РОЗДІЛ</h1>
+
+    <button class="button" onclick="goBack()">на головну сторінку</button>
+
+    <!-- Тут будуть карточки людей -->
+    <div id="students-container" class="students-container"></div>
+  </div>
+
+  <!-- Модалка -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="class.js"></script>
+</body>
+</html>

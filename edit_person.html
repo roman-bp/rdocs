@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Редагувати людину</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container" style="max-width:900px;">
+    <header style="width:100%;">
+      <h1>Редагувати людину</h1>
+    </header>
+
+    <div style="background:#fff; padding:20px; border-radius:12px; box-shadow: var(--box-shadow); width:100%;">
+      <form id="editForm">
+        <input type="hidden" name="id" id="person_id">
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:260px;">
+            <label>ПІБ</label><br>
+            <input name="name" id="name" required style="width:100%;">
+          </div>
+
+          <div style="flex:1; min-width:260px;">
+            <label>Розділ (class)</label><br>
+            <input name="class" id="class" required style="width:100%;">
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+          <div style="flex:1; min-width:260px;">
+            <label>Дата народження</label><br>
+            <input type="date" name="birth_date" id="birth_date" style="width:100%;">
+          </div>
+
+          <div style="flex:1; min-width:260px;">
+            <label>Телефон</label><br>
+            <input name="phone" id="phone" style="width:100%;">
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+          <div style="flex:1; min-width:260px;">
+            <label>Email</label><br>
+            <input name="email" id="email" style="width:100%;">
+          </div>
+
+          <div style="flex:1; min-width:260px;">
+            <label>Адреса</label><br>
+            <input name="address" id="address" style="width:100%;">
+          </div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label>Примітки</label><br>
+          <textarea name="notes" id="notes" rows="4" style="width:100%;"></textarea>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label>Нове фото (необовʼязково)</label><br>
+          <input type="file" name="photo" id="photo" accept="image/*">
+        </div>
+
+        <div style="margin-top:15px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit">Зберегти</button>
+          <button type="button" id="backBtn" style="background:#666;">Назад</button>
+          <span id="status" style="align-self:center;"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="edit_person.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Додати людину</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <div class="form-container">
+    <h1>Додати людину</h1>
+
+    <button class="back-btn" onclick="window.location.href='index.html'">
+      ← На головний екран
+    </button>
+
+    <form id="personForm">
+
+      <div class="form-grid">
+        <div class="full">
+          <input type="text" name="name" placeholder="ПІБ" required />
+        </div>
+
+        <div>
+          <input type="text" name="class" placeholder="Розділ (class)" required />
+        </div>
+
+        <div>
+          <!-- ✅ Дата народження -->
+          <input type="date" name="birth_date" />
+        </div>
+
+        <div class="full">
+          <input type="text" name="address" placeholder="Адреса" />
+        </div>
+
+        <div>
+          <input type="tel" name="phone" placeholder="Телефон" />
+        </div>
+
+        <div>
+          <input type="email" name="email" placeholder="Email" />
+        </div>
+
+        <div class="full">
+          <label>Примітки</label>
+          <textarea name="notes" placeholder="Наприклад: ВПО, деталі, коментарі..."></textarea>
+        </div>
+
+        <div class="full">
+          <label>Фото (файл)</label>
+          <input type="file" name="photo" accept="image/*" />
+        </div>
+
+        <div class="full">
+          <label>Документи (можна кілька)</label>
+          <input type="file" name="docs[]" multiple />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="save-btn">Зберегти</button>
+        <span id="status" style="color:#1b5e20; font-weight:600;"></span>
+      </div>
+
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('personForm');
+    const statusEl = document.getElementById('status');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      statusEl.style.color = '#0e103b';
+      statusEl.textContent = 'Зберігаю...';
+
+      const fd = new FormData(form);
+
+      try {
+        const r = await fetch('/api/upload.php', {
+          method: 'POST',
+          body: fd
+        });
+
+        const text = await r.text();
+        let j;
+        try { j = JSON.parse(text); }
+        catch (err) {
+          console.error('upload.php повернув не JSON:', text);
+          statusEl.style.color = '#c62828';
+          statusEl.textContent = 'Помилка: сервер повернув не JSON';
+          return;
+        }
+
+        if (!r.ok || !j.ok) {
+          statusEl.style.color = '#c62828';
+          statusEl.textContent = (j && j.error) ? ('Помилка: ' + j.error) : 'Помилка збереження';
+          return;
+        }
+
+        statusEl.style.color = '#1b5e20';
+        statusEl.textContent = 'Збережено ✅';
+
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 700);
+
+      } catch (err) {
+        console.error(err);
+        statusEl.style.color = '#c62828';
+        statusEl.textContent = 'Помилка: немає звʼязку з сервером';
+      }
+    });
+  </script>
+
+</body>
+</html>
